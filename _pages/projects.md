@@ -42,10 +42,7 @@ archived:
     btn_label: View on GitHub
     btn_class: btn--inverse
   - title: Matrimony
-    excerpt: A Rails app for matrimonial profiles, with religion, caste, location, qualification and occupation details.
-    url: https://github.com/deepakmahakale/matrimony
-    btn_label: View on GitHub
-    btn_class: btn--inverse
+    excerpt: A Rails app for matrimonial profiles, with religion, caste, location, qualification and occupation details. A private project.
 ---
 
 Things I've built and maintain. Most of my open source work is upstream though.
