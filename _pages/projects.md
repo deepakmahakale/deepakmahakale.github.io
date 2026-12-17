@@ -2,7 +2,7 @@
 title: Projects
 permalink: /projects.html
 description: >
-  Projects by Deepak Mahakale: Screenshot Editor / Code Image Generator, Wordle in Shell, the Rails Credentials Web, config-rails
+  Projects by Deepak Mahakale: Screenshot Editor / Code Image Generator, Wordle in Shell, DumbPasswords, the Rails Credentials Web, config-rails
   and Spree Purchase Order gems, and the ror.tips and kamal.wiki blogs.
 projects:
   - title: Screenshot Editor / Code Image Generator
@@ -14,6 +14,11 @@ projects:
     excerpt: Play Wordle in your shell. No install, no gems, no dependencies.
     url: https://deepakmahakale.com/wordle/
     btn_label: Play it
+    btn_class: btn--primary
+  - title: DumbPasswords
+    excerpt: A password security awareness tool. It checks how weak a password is and explains why, so people learn to pick better ones.
+    url: https://github.com/deepakmahakale/dumbpasswords
+    btn_label: View on GitHub
     btn_class: btn--primary
 gems:
   - title: Rails Credentials Web
