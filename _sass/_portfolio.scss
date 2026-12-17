@@ -238,3 +238,9 @@ $site-colors: (
     }
   }
 }
+
+/* Project screenshots: a thin border so white edges don't fade into the page */
+.feature__item .archive__item-teaser img {
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+}

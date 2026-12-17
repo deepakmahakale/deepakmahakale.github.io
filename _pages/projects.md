@@ -2,24 +2,36 @@
 title: Projects
 permalink: /projects.html
 description: >
-  Projects by Deepak Mahakale: Screenshot Editor / Code Image Generator, Wordle in Shell, DumbPasswords, the Rails Credentials Web, config-rails
+  Projects by Deepak Mahakale: Screenshot Editor / Code Image Generator, Wordle in Shell, DumbPasswords, Job Portal, the Rails Credentials Web, config-rails
   and Spree Purchase Order gems, and the ror.tips and kamal.wiki blogs.
 projects:
   - title: Screenshot Editor / Code Image Generator
+    image_path: /assets/images/projects/code-image-generator.jpg
+    alt: Code Image Generator editor with a Ruby class on a purple gradient and the style settings panel
     excerpt: Turn code into polished, shareable images for social media, docs or slides, with a choice of themes, languages and styles.
     url: https://edit.deepakmahakale.com/
     btn_label: Open the app
     btn_class: btn--primary
   - title: Wordle in Shell
+    image_path: /assets/images/projects/wordle.jpg
+    alt: A finished game of Wordle in a terminal, solved in three guesses
     excerpt: Play Wordle in your shell. No install, no gems, no dependencies.
     url: https://deepakmahakale.com/wordle/
     btn_label: Play it
     btn_class: btn--primary
   - title: DumbPasswords
-    excerpt: A password security awareness tool. It checks how weak a password is and explains why, so people learn to pick better ones.
+    image_path: /assets/images/projects/dumbpasswords.jpg
+    alt: DumbPasswords home page with sample weak passwords and their ratings
+    excerpt: >-
+      A tongue-in-cheek password awareness tool. Enter your name, birthday and pet's name, and it generates the
+      predictable passwords you might actually use, rates each one and roasts it.
     url: https://github.com/deepakmahakale/dumbpasswords
     btn_label: View on GitHub
     btn_class: btn--primary
+  - title: Job Portal
+    image_path: /assets/images/projects/job-portal.jpg
+    alt: Job Portal home page with a job search bar and a list of recent jobs
+    excerpt: A job board where people search listings by title, keyword and location, and apply to recent openings.
 gems:
   - title: Rails Credentials Web
     excerpt: >-
