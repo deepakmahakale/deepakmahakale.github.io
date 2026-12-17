@@ -1,0 +1,17 @@
+<script>
+  // Refresh .gem-downloads counts (and .gem-downloads-total, if present) from RubyGems.
+  // The numbers already in the page are the fallback.
+  (function () {
+    var spans = document.querySelectorAll(".gem-downloads");
+    var total = document.querySelector(".gem-downloads-total");
+    var fmt = function (n) { return n.toLocaleString("en-US"); };
+    Promise.all(Array.prototype.map.call(spans, function (el) {
+      return fetch("https://rubygems.org/api/v1/gems/" + el.dataset.gem + ".json")
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) { el.textContent = fmt(d.downloads); return d.downloads; })
+        .catch(function () { return parseInt(el.textContent.replace(/,/g, ""), 10) || 0; });
+    })).then(function (counts) {
+      if (total) total.textContent = fmt(counts.reduce(function (a, b) { return a + b; }, 0));
+    });
+  })();
+</script>

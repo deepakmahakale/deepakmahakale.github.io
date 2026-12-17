@@ -1,0 +1,35 @@
+{% comment %}
+  Cards for the projects in one section of the _projects collection, in `order`.
+  Usage: {% include project_cards.html section="projects" %}
+  `card_image` (default `image`) and the title open the project's page, as does the Details button. External links
+  live on the project page.
+{% endcomment %}
+{% assign items = site.projects | where: "section", include.section | sort: "order" %}
+
+<div class="feature__wrapper">
+  {% for p in items %}
+    <div class="feature__item">
+      <div class="archive__item">
+        {% assign card_image = p.card_image | default: p.image %}
+        {% if card_image %}
+          <a class="archive__item-teaser" href="{{ p.url | relative_url }}">
+            <img src="{{ card_image | relative_url }}" alt="{{ p.alt }}">
+          </a>
+        {% endif %}
+
+        <div class="archive__item-body">
+          <h2 class="archive__item-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+
+          <div class="archive__item-excerpt">
+            {{ p.excerpt | markdownify }}
+            {% if p.gem %}
+              <p><strong><span class="gem-downloads" data-gem="{{ p.gem }}">{{ p.downloads }}</span> downloads</strong></p>
+            {% endif %}
+          </div>
+
+          <p><a href="{{ p.url | relative_url }}" class="btn btn--primary">Details</a></p>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

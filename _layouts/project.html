@@ -1,0 +1,42 @@
+---
+layout: single
+---
+{% comment %}
+  One project. Front matter: excerpt, image + alt (hero, also the card on /projects.html),
+  links (buttons), status, built_with, started, gem (RubyGems name, adds live downloads)
+  and gallery (more screenshots).
+{% endcomment %}
+
+<p class="project__lead">{{ page.excerpt | strip_html }}</p>
+
+{% if page.links %}
+  <p class="project__links">
+    {% for link in page.links %}
+      <a href="{{ link.url }}" class="btn {% if forloop.first %}btn--primary{% else %}btn--inverse{% endif %}">{{ link.label }}</a>
+    {% endfor %}
+  </p>
+{% endif %}
+
+{% if page.image %}
+  <figure class="project__hero">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.alt }}">
+  </figure>
+{% endif %}
+
+<dl class="project__facts">
+  {% if page.status %}<div><dt>Status</dt><dd>{{ page.status }}</dd></div>{% endif %}
+  {% if page.built_with %}<div><dt>Built with</dt><dd>{{ page.built_with | join: ", " }}</dd></div>{% endif %}
+  {% if page.started %}<div><dt>Started</dt><dd>{{ page.started }}</dd></div>{% endif %}
+  {% if page.gem %}<div><dt>Downloads</dt><dd><span class="gem-downloads" data-gem="{{ page.gem }}">{{ page.downloads }}</span> on RubyGems</dd></div>{% endif %}
+</dl>
+
+{{ content }}
+
+{% if page.gallery %}
+  <h2 id="screenshots">Screenshots</h2>
+  {% include gallery id="gallery" %}
+{% endif %}
+
+<p class="project__back"><a href="{{ '/projects.html' | relative_url }}">&larr; All projects</a></p>
+
+{% if page.gem %}{% include gem_downloads.html %}{% endif %}
